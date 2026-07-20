@@ -1,5 +1,5 @@
 import random
-from api_von_wikipedia import Wikitext
+from api_von_wikipedia import get_random_articel
 
 def show_menu():
     print("Menue")
@@ -21,14 +21,14 @@ def welcome():
 
 def modus_geschichte1():
     print("Modus Geschichte 1")
-    return Wikitext
+    return get_random_articel()
 
 
 
 
 
-# Press the green button in the gutter to run the script.
+
 if __name__ == '__main__':
     main()
 
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+
