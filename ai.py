@@ -1,22 +1,17 @@
-
-import os
+import textwrap
 
 from dotenv import load_dotenv
 
+from openai import OpenAI
+
+
 load_dotenv()
 
-api_key = os.getenv("OPENAI_API_KEY")
-
-client = OpenAI(
-    api_key=os.environ["api_key"]
-)
-
-topics = {
-
-}
+client = OpenAI()
 
 
-prompt = f"""
+def erstellte_geschichte(topics):
+    prompt = f"""
 Du bist ein preisgekrönter Comedy-Autor.
 
 Schreibe eine originelle und witzige Geschichte auf Deutsch.
@@ -38,9 +33,30 @@ Vorgaben:
 - Maximal 300 Wörter
 """
 
-response = client.responses.create(
-    model="gpt-5-nano",
-    input=prompt
-)
+    response = client.responses.create(
+        model="gpt-5-nano",
+        input=prompt
+    )
 
-print(response.output_text)
+    return response.output_text
+
+
+topics = [
+    "Kölner Dom",
+    "Quantenmechanik",
+    "Gummibärchen",
+    "Sokrates",
+    "Steuererklärung"
+]
+
+
+geschichte = erstellte_geschichte(topics)
+
+print("\nThemen:")
+for topic in topics:
+    print(f"- {topic}")
+
+print("\nGeschichte:\n")
+
+for line in textwrap.wrap(geschichte, width=100):
+    print(line)
