@@ -1,0 +1,46 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+
+# ---------- Virtuelle Umgebungen ----------
+.venv/
+venv/
+env/
+ENV/
+
+# ---------- IDEs / Editoren ----------
+# PyCharm / IntelliJ
+.idea/
+*.iml
+*.iws
+
+# VS Code
+.vscode/
+
+# Sublime
+*.sublime-project
+*.sublime-workspace
+
+# ---------- Secrets ----------
+# NIE den OpenAI-Key committen!
+.env
+*.key
+secrets.json
+
+# ---------- Betriebssystem ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Tests / Tooling ----------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
