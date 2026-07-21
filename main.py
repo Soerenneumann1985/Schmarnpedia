@@ -18,11 +18,14 @@ def show_menu():
     breite = 40
 
     zeilen = [
-        FETT + GELB + "MENUE".center(breite) + RESET,
         "",
-        "1 - Eine lustige Geschichte generieren",
-        "2 - Fake or Real Ratespiel",
-        "3 - Beenden",
+        FETT + GELB + "═" * breite + RESET,
+        FETT + GELB + "MENUE".center(breite) + RESET,
+        FETT + GELB + "═" * breite + RESET,
+        "",
+        CYAN + "1" + RESET + " - Eine lustige Geschichte generieren",
+        CYAN + "2" + RESET + " - Fake or Real Ratespiel",
+        CYAN + "3" + RESET + " - Beenden",
     ]
 
     for zeile in zeilen:
