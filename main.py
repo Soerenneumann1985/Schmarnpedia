@@ -1,31 +1,70 @@
-import random
-from api_von_wikipedia import get_random_articel
+import os
+from ai import erstellte_geschichte
+from api_von_wikipedia import get_random_titles
+from game import runde_spielen
+
+# ANSI-Farbcodes (auf Windows 11 im Terminal aktivieren)
+os.system("")
+
+CYAN = "\033[96m"
+GELB = "\033[93m"
+GRUEN = "\033[92m"
+FETT = "\033[1m"
+RESET = "\033[0m"
+
 
 def show_menu():
-    print("Menue")
-    print("1 - Eine Geschichte erstellen")
-    print("2 - Starte das Ratespiel")
-    eingabe = input("Bitte wählen Sie eine Option aus: ")
-    return eingabe
+    breite = 40
 
-def main():
-    print("Herzlich Willkomen bei Schmarnpedia")
-    eingabe = show_menu()
-    if eingabe == "1":
-        print(modus_geschichte1())
-    if eingabe == "2":
-        print("Modus Ratespiel")
+    zeilen = [
+        FETT + GELB + "MENUE".center(breite) + RESET,
+        "",
+        "1 - Eine lustige Geschichte generieren",
+        "2 - Fake or Real Ratespiel",
+        "3 - Beenden",
+    ]
+
+    for zeile in zeilen:
+        print(zeile)
+
+    return input(GRUEN + "Bitte wählen Sie eine Option aus: " + RESET)
+
 
 def welcome():
-    print("Herzlich Willkomen bei Schmarnpedia")
+    print(FETT + CYAN + "Herzlich Willkommen bei Schmarnpedia" + RESET)
+
 
 def modus_geschichte1():
-    print("Modus Geschichte 1")
-    return get_random_articel()
+
+    print(GELB + "Erstelle Geschichte..." + RESET)
+
+    topics = get_random_titles(5)
+
+    if len(topics) < 5:
+        return "Zu wenige Wikipedia-Artikel gefunden."
+
+    geschichte = erstellte_geschichte(topics)
+
+    return geschichte
+
+def modus_ratespiel():
+    print(GELB + "Modus Ratespiel" + RESET)
+    return runde_spielen()
 
 
-
-
+def main():
+    welcome()
+    while True:
+        eingabe = show_menu()
+        if eingabe == "1":
+            print(modus_geschichte1())
+        elif eingabe == "2":
+            modus_ratespiel()
+        elif eingabe == "3":
+            print(CYAN + "Auf Wiedersehen!" + RESET)
+            break
+        else:
+            print("\033[91mUngültige Eingabe, bitte erneut versuchen.\033[0m")
 
 
 if __name__ == '__main__':

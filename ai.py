@@ -9,6 +9,8 @@ load_dotenv()
 
 client = OpenAI()
 
+def erstellte_geschichte(topics):
+    client = OpenAI()
 
 def erstellte_geschichte(topics):
     prompt = f"""

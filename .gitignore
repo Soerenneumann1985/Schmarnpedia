@@ -1,0 +1,11 @@
+# Umgebungsvariablen / Secrets – NIEMALS committen!
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE
+.idea/
