@@ -47,7 +47,7 @@ Vorgaben:
 
     response = client.responses.create(
         model="gpt-5-nano",
-        reasoning={"effort": "minimal"},
+        reasoning={"effort": "medium"},
         input=prompt
     )
 
@@ -61,45 +61,67 @@ def hole_geschichten(artikel):
     """
 
     prompt = f"""
-Basierend auf dem folgenden Wikipedia-Artikel,
-erstelle zwei kurze Geschichten.
+        Du bist ein sarkastischer Comedy-Autor und schreibst zwei kurze
+        Geschichten auf Deutsch, die im Stil nicht zu unterscheiden sind.
 
-Artikel-Titel:
-{artikel.get('titel', 'Unbekannt')}
+        Artikel-Titel:
+        {artikel.get('titel', 'Unbekannt')}
 
-Artikel-Inhalt:
-{artikel.get(artikeltext)}
+        Artikel-Inhalt:
+        {artikel.get('artikeltext', '')}
 
-Die erste Geschichte ("echt") soll die tatsächlichen Fakten
-des Artikels enthalten, diese aber in eine skurrile,
-sarkastische und humorvolle Geschichte mit absurden Dialogen
-und einer überraschenden Pointe verpacken.
+        Schreibe zwei Geschichten:
 
-Die zweite Geschichte ("luege") soll komplett erfunden sein,
-aber so glaubwürdig klingen, dass sie auf den ersten Blick
-ebenfalls wahr sein könnte.
+        "echt"  - erzählt, worum es in dem Artikel geht. Wer sie liest,
+                  soll danach wissen, was die Sache ist.
+        "luege" - ist frei erfunden, klingt aber wie ein echter
+                  Wikipedia-Sachverhalt. Nichts Magisches, nichts
+                  Übernatürliches.
 
-Regeln:
-- Beide Geschichten maximal 50 Wörter
-- Beide Geschichten ungefähr gleich glaubwürdig
-- Kein Hinweis darauf, welche Geschichte wahr oder falsch ist
-- Keine Formulierungen wie "laut Wikipedia",
-  "tatsächlich" oder "erfunden"
-- Skurriler, sarkastischer und trockener Humor
-- Übertreibungen und absurde Situationen erlaubt
-- Jede Geschichte endet mit einer Pointe
+        In BEIDEN Geschichten verboten:
+        - Jahreszahlen und exakte Zahlen
+        - mehr als zwei Eigennamen
 
-Antworte ausschließlich als gültiges JSON:
+        Gleich sein müssen: Länge, Ton, Humor und Aufbau.
+        Verschieden sein müssen: Personen, Orte, Handlung und jeder
+        einzelne Satz. Die beiden Geschichten dürfen keine einzige
+        Formulierung gemeinsam haben.
 
-{{
-    "echt": "...",
-    "luege": "..."
-}}
-"""
+        Aufbau, für beide Geschichten identisch:
+        1. Ein Satz, der die Szene eröffnet und zwei Personen mit
+           Namen einführt.
+        2. Zwei bis drei Sätze Handlung.
+        3. Beide Personen kommen mit wörtlicher Rede zu Wort.
+        4. Ein kurzer letzter Satz, der überrascht.
+
+        Regeln:
+        - Jede Geschichte 80 bis 110 Wörter. Kürzer ist nicht erlaubt.
+        - Vollständige, gut lesbare Sätze. Keine Stichworte und keine
+          aneinandergereihten Begriffe.
+        - Trockener, sarkastischer Humor, Übertreibungen erlaubt.
+        - Erfinde Namen für die handelnden Personen.
+        - Keine Formulierungen wie "laut Wikipedia", "tatsächlich",
+          "angeblich" oder "erfunden".
+        - Kein Hinweis darauf, welche Geschichte wahr ist.
+        - Die erfundene Geschichte darf keine Fakten aus dem
+          Artikel übernehmen.
+        - Der letzte Satz muss überraschen und witzig sein.
+          Kündige ihn nicht an.
+        - Diese Wörter dürfen im Text nicht vorkommen:
+          Pointe, Fazit, Moral.
+        - Übernimm keine Formulierungen aus diesen Anweisungen wörtlich.
+
+        Antworte ausschließlich als gültiges JSON:
+
+        {{
+            "echt": "...",
+            "luege": "..."
+        }}
+        """
 
     response = client.responses.create(
         model="gpt-5-nano",
-        reasoning={"effort": "minimal"},
+        reasoning={"effort": "medium"},
         input=prompt,
         text={
             "format": {
@@ -131,13 +153,7 @@ def main():
     Hauptprogramm.
     """
 
-    topics = [
-        "Kölner Dom",
-        "Quantenmechanik",
-        "Gummibärchen",
-        "Sokrates",
-        "Steuererklärung"
-    ]
+    topics = get_random_titles()
 
     geschichte = erstellte_geschichte(topics)
 
@@ -168,8 +184,6 @@ def main():
         "echt": "Echte Geschichte",
         "luege": "Lügengeschichte"
     }
-
-
 
 
 if __name__ == "__main__":
