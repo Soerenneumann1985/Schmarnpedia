@@ -16,27 +16,25 @@ KATEGORIEN = [
 
 
 # TODO: kommt später von Jan aus wiki.py
-# Anzeigefassung wird zur Anzeige im Frontend verwendet.
-# Die Anzeigefassung, das ist eine kürzere Fassung als der Volltext z.b. 100 Worte
-# Wir brauchen den Volltext, damit die Lügengeschichte genügend Material hat.
+# Jan liefert nur den Rohartikel: Titel, Volltext und URL.
+# Der Volltext ist das Material, aus dem die KI die beiden Geschichten baut.
 def hole_artikel(kategorie):
     artikel = {}
     artikel["titel"] = "Beispielartikel aus " + kategorie
-    artikel["anzeigefassung"] = "Echte-Geschichte-Anzeigefassung - Dieser Text im Frontend angezeigt."
     artikel["volltext"] = "Längerer Artikeltext, aus dem die KI die Geschichten baut."
     artikel["url"] = "https://de.wikipedia.org"
     return artikel
 
 
 # TODO: kommt später von Patrick aus ai.py
-# Aus dem Volltext aus hole_artikel soll die Lügengeschichte gebildet werden.
-# Angezeigt wird die Anzeigefassung, das ist eine kürzere Fassung.
-def hole_luegengeschichte(artikel):
-    luege = {}
-    luege["titel"] = artikel["titel"]
-    luege["anzeigefassung"] = "Lügen-Geschichte-Anzeigefassung - Dieser Text im Frontend angezeigt."
-    luege["url"] = artikel["url"]
-    return luege
+# Die KI macht aus dem Volltext zwei kurze Anzeigefassungen:
+# eine echte und eine frei erfundene. Nur die beiden werden angezeigt.
+# Beide müssen gleich schräg klingen, sonst ist das Raten zu einfach.
+def hole_geschichten(artikel):
+    geschichten = {}
+    geschichten["echt"] = "Echte-Geschichte-Anzeigefassung - Dieser Text wird angezeigt."
+    geschichten["luege"] = "Lügen-Geschichte-Anzeigefassung - Dieser Text wird angezeigt."
+    return geschichten
 
 
 def kategorie_waehlen():
@@ -67,16 +65,16 @@ def runde_spielen():
         print("Zu dieser Kategorie wurde kein Artikel gefunden.")
         return None
 
-    luege = hole_luegengeschichte(artikel)
+    geschichten = hole_geschichten(artikel)
 
     # Der Zufall entscheidet, welche Geschichte zuerst angezeigt wird
     if random.randint(1, 2) == 1:
-        erste = artikel["anzeigefassung"]
-        zweite = luege["anzeigefassung"]
+        erste = geschichten["echt"]
+        zweite = geschichten["luege"]
         echte = 1
     else:
-        erste = luege["anzeigefassung"]
-        zweite = artikel["anzeigefassung"]
+        erste = geschichten["luege"]
+        zweite = geschichten["echt"]
         echte = 2
 
     print()
