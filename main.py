@@ -1,6 +1,7 @@
 import os
+import textwrap
 from ai import erstellte_geschichte
-from api_von_wikipedia import hole_artikel
+from api_von_wikipedia import hole_artikel, get_random_categories
 from game import runde_spielen
 
 # ANSI-Farbcodes (auf Windows 11 im Terminal aktivieren)
@@ -38,12 +39,16 @@ def modus_geschichte1():
 
     print(GELB + "Erstelle Geschichte..." + RESET)
 
-    topics = hole_artikel(5)
+    topics = get_random_categories(5)
 
     if len(topics) < 5:
         return "Zu wenige Wikipedia-Artikel gefunden."
 
     geschichte = erstellte_geschichte(topics)
+
+    print(textwrap.fill(geschichte, width=70))
+    print()
+    print()
 
     return geschichte
 
@@ -57,7 +62,8 @@ def main():
     while True:
         eingabe = show_menu()
         if eingabe == "1":
-            print(modus_geschichte1())
+            modus_geschichte1()
+
         elif eingabe == "2":
             modus_ratespiel()
         elif eingabe == "3":
