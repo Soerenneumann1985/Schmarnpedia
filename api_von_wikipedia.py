@@ -175,13 +175,6 @@ def get_random_categories(anzahl: int = 5) -> list[str]:
 
 
 # --- Beispielnutzung ---
-if __name__ == "__main__":
-    zufalls_kategorien = get_random_categories(5)
-    print("Zufällige Kategorien:")
-    for k in zufalls_kategorien:
-        print(f"- {k}")
-
-
 # if __name__ == "__main__":
 #     kategorie_name = "Biologie"
 #     artikel_liste = hole_artikel(kategorie_name, anzahl=1, max_tiefe=1)
