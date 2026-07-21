@@ -1,10 +1,11 @@
+import random
 import requests
 import wikipediaapi
 
 # Gemeinsame Konfiguration
 USER_AGENT = "MeineApp/1.0 (email@example.com)"
 LANGUAGE = "de"
-MIN_LAENGE = 200  # Mindestlänge für akzeptierte Artikel
+MIN_LAENGE = 200
 
 wiki = wikipediaapi.Wikipedia(
     user_agent=USER_AGENT,
@@ -12,112 +13,134 @@ wiki = wikipediaapi.Wikipedia(
 )
 
 
-def get_random_titles(anzahl: int = 1) -> list[str]:
+def _get_category_members(kategorie: str) -> tuple[list[str], list[str]]:
     """
-    Gibt eine Liste zufälliger Wikipedia-Artikeltitel zurück.
+    Holt für EINE Kategorie die enthaltenen Artikel und Unterkategorien.
 
-    :param anzahl: Anzahl der gewünschten Titel (max. 500 pro Anfrage laut API)
-    :return: Liste mit Artikeltiteln
+    :param kategorie: Kategoriename inkl. Namespace, z. B. "Kategorie:Physik"
+    :return: (artikel_titel, unterkategorie_titel)
     """
-    if anzahl < 1:
-        raise ValueError("Anzahl muss mindestens 1 sein.")
-    if anzahl > 500:
-        raise ValueError("Die MediaWiki API erlaubt maximal 500 Titel pro Anfrage.")
-
     url = f"https://{LANGUAGE}.wikipedia.org/w/api.php"
-    params = {
-        "action": "query",
-        "list": "random",
-        "rnnamespace": 0,      # nur "echte" Artikel, keine Kategorien/Diskussionen etc.
-        "rnlimit": anzahl,
-        "format": "json"
-    }
     headers = {"User-Agent": USER_AGENT}
 
-    response = requests.get(url, params=params, headers=headers)
-    response.raise_for_status()
-    data = response.json()
+    artikel = []
+    unterkategorien = []
+    cmcontinue = None
 
-    titel_liste = [seite["title"] for seite in data["query"]["random"]]
-    return titel_liste
+    while True:
+        params = {
+            "action": "query",
+            "list": "categorymembers",
+            "cmtitle": kategorie,
+            "cmlimit": "500",
+            "cmtype": "page|subcat",
+            "format": "json"
+        }
+        if cmcontinue:
+            params["cmcontinue"] = cmcontinue
+
+        response = requests.get(url, params=params, headers=headers)
+        response.raise_for_status()
+        data = response.json()
+
+        for member in data.get("query", {}).get("categorymembers", []):
+            if member["ns"] == 14:  # Namespace 14 = Kategorie
+                unterkategorien.append(member["title"])
+            elif member["ns"] == 0:  # Namespace 0 = regulärer Artikel
+                artikel.append(member["title"])
+
+        if "continue" in data:
+            cmcontinue = data["continue"]["cmcontinue"]
+        else:
+            break
+
+    return artikel, unterkategorien
 
 
-def get_random_titles_with_summaries(anzahl: int = 1) -> dict[str, str]:
+def get_all_articles_in_category(kategorie: str, max_tiefe: int = 1) -> list[str]:
     """
-    Gibt ein Dictionary zufälliger Artikeltitel mit ihren Summaries zurück.
+    Sammelt alle Artikel einer Kategorie inkl. Unterkategorien (bis max_tiefe).
 
-    :param anzahl: Anzahl der gewünschten Titel
-    :return: Dictionary {titel: summary}
+    :param kategorie: Kategoriename, z. B. "Physik" oder "Kategorie:Physik"
+    :param max_tiefe: Wie viele Ebenen an Unterkategorien einbezogen werden
+    :return: Liste aller gefundenen Artikeltitel (dedupliziert)
     """
-    titel_liste = get_random_titles(anzahl)
-    ergebnis = {}
+    if not kategorie.startswith("Kategorie:"):
+        kategorie = f"Kategorie:{kategorie}"
 
-    for titel in titel_liste:
+    alle_artikel = set()
+    besuchte_kategorien = set()
+    zu_besuchen = [(kategorie, 0)]  # (Kategoriename, aktuelle Tiefe)
+
+    while zu_besuchen:
+        aktuelle_kategorie, tiefe = zu_besuchen.pop()
+
+        if aktuelle_kategorie in besuchte_kategorien:
+            continue
+        besuchte_kategorien.add(aktuelle_kategorie)
+
+        artikel, unterkategorien = _get_category_members(aktuelle_kategorie)
+        alle_artikel.update(artikel)
+
+        if tiefe < max_tiefe:
+            for uk in unterkategorien:
+                zu_besuchen.append((uk, tiefe + 1))
+
+    return list(alle_artikel)
+
+
+def get_random_articles_from_category(
+    kategorie: str,
+    anzahl: int = 1,
+    max_tiefe: int = 1
+) -> list[dict[str, str]]:
+    """
+    Wählt zufällige Artikel aus einer Kategorie (inkl. Unterkategorien) aus.
+
+    :param kategorie: Kategoriename, z. B. "Physik" oder "Kategorie:Physik"
+    :param anzahl: Anzahl gewünschter Artikel
+    :param max_tiefe: Wie viele Ebenen an Unterkategorien einbezogen werden
+    :return: Liste von Dictionaries mit den Keys "titel", "Zusammenfassung", "url"
+    """
+    alle_artikel = get_all_articles_in_category(kategorie, max_tiefe)
+
+    if not alle_artikel:
+        raise ValueError(f"Keine Artikel in Kategorie '{kategorie}' gefunden.")
+
+    if anzahl > len(alle_artikel):
+        print(f"Hinweis: Nur {len(alle_artikel)} Artikel verfügbar, "
+              f"gebe alle statt {anzahl} zurück.")
+        anzahl = len(alle_artikel)
+
+    ausgewaehlte_titel = random.sample(alle_artikel, anzahl)
+    ergebnis = []
+
+    for titel in ausgewaehlte_titel:
         page = wiki.page(titel)
         if page.exists():
-            ergebnis[titel] = page.summary
+            eintrag = {
+                "Titel": page.title,
+                "Zusammenfassung": page.summary,
+                "url": page.fullurl
+            }
         else:
-            # Kann in Ausnahmefällen passieren (z. B. Redirect-Sonderfälle)
-            ergebnis[titel] = "(Keine Summary verfügbar)"
+            eintrag = {
+                "Titel": titel,
+                "Zusammenfassung": "(Keine Zusammenfassung verfügbar)",
+                "url": "(Keine URL verfügbar)"
+            }
+        ergebnis.append(eintrag)
 
     return ergebnis
 
 
-def get_article(titel: str) -> str | None:
-    """
-    Gibt den Artikeltext zu einem gegebenen Titel zurück, sofern er existiert
-    und mindestens MIN_LAENGE Zeichen hat.
-
-    :param titel: Der gesuchte Artikeltitel
-    :return: Artikeltext, oder None falls nicht gefunden/zu kurz
-    """
-    page = wiki.page(titel)
-
-    if not page.exists():
-        print(f"Kein Artikel mit dem Titel '{titel}' gefunden.")
-        return None
-
-    if len(page.text) < MIN_LAENGE:
-        print(f"Artikel '{titel}' ist zu kurz ({len(page.text)} Zeichen, "
-              f"mindestens {MIN_LAENGE} erforderlich).")
-        return None
-
-    return page.text
-
-
-def get_article_mit_eingabeschleife() -> str:
-    """
-    Fragt so lange nach einem Titel, bis ein gültiger, ausreichend langer
-    Artikel gefunden wurde.
-
-    :return: Artikeltext des akzeptierten Artikels
-    """
-    while True:
-        user_eingabe = input("Nach welchem Artikel suchst du? ")
-        artikeltext = get_article(user_eingabe)
-
-        if artikeltext is not None:
-            return artikeltext
-
-        print("Bitte gib einen anderen Titel ein.\n")
-
-
 # --- Beispielnutzung ---
 if __name__ == "__main__":
-    # Funktion 1: 5 zufällige Titel + Summaries als Dictionary
-    zufalls_dict = get_random_titles_with_summaries(5)
+    kategorie_name = "Physik"
+    artikel_liste = get_random_articles_from_category(kategorie_name, anzahl=1, max_tiefe=1)
 
-    print("Zufällige Titel:")
-    for titel in zufalls_dict:
-        print(f"- {titel}")
-
-    print("\nDictionary mit Summaries:")
-    for titel, summary in zufalls_dict.items():
-        print(f"\n{titel}:")
-        print(f"  {summary[:150]}...")
-
-    print()
-
-    # Funktion 2: Artikel-Suche mit Mindestlängen-Check und Eingabeschleife
-    artikeltext = get_article_mit_eingabeschleife()
-    print(f"\nArtikel akzeptiert! Erste 500 Zeichen:\n{artikeltext[:500]}...")
+    print(f"Zufällige Artikel aus Kategorie '{kategorie_name}':")
+    for eintrag in artikel_liste:
+        print(f"\nTitel: {eintrag['Titel']}")
+        print(f"Zusammenfassung: {eintrag['Zusammenfassung'][:150]}...")
+        print(f"url: {eintrag['url']}")
