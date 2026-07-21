@@ -13,7 +13,7 @@ wiki = wikipediaapi.Wikipedia(
 )
 
 
-def _get_category_members(kategorie: str) -> tuple[list[str], list[str]]:
+def get_category_members(kategorie: str) -> tuple[list[str], list[str]]:
     """
     Holt für EINE Kategorie die enthaltenen Artikel und Unterkategorien.
 
@@ -79,7 +79,7 @@ def get_all_articles_in_category(kategorie: str, max_tiefe: int = 1) -> list[str
             continue
         besuchte_kategorien.add(aktuelle_kategorie)
 
-        artikel, unterkategorien = _get_category_members(aktuelle_kategorie)
+        artikel, unterkategorien = get_category_members(aktuelle_kategorie)
         alle_artikel.update(artikel)
 
         if tiefe < max_tiefe:
@@ -89,47 +89,54 @@ def get_all_articles_in_category(kategorie: str, max_tiefe: int = 1) -> list[str
     return list(alle_artikel)
 
 
-def get_random_articles_from_category(
+def hole_artikel(
     kategorie: str,
-    anzahl: int = 1,
+    anzahl: int = 5,
     max_tiefe: int = 1
 ) -> list[dict[str, str]]:
     """
     Wählt zufällige Artikel aus einer Kategorie (inkl. Unterkategorien) aus.
+    Es werden nur Artikel mit mindestens MIN_LAENGE Zeichen übernommen.
 
     :param kategorie: Kategoriename, z. B. "Physik" oder "Kategorie:Physik"
     :param anzahl: Anzahl gewünschter Artikel
     :param max_tiefe: Wie viele Ebenen an Unterkategorien einbezogen werden
-    :return: Liste von Dictionaries mit den Keys "titel", "Zusammenfassung", "url"
+    :return: Liste von Dictionaries mit den Keys "titel", "Artikeltext", "url"
     """
     alle_artikel = get_all_articles_in_category(kategorie, max_tiefe)
 
     if not alle_artikel:
         raise ValueError(f"Keine Artikel in Kategorie '{kategorie}' gefunden.")
 
-    if anzahl > len(alle_artikel):
-        print(f"Hinweis: Nur {len(alle_artikel)} Artikel verfügbar, "
-              f"gebe alle statt {anzahl} zurück.")
-        anzahl = len(alle_artikel)
+    random.shuffle(alle_artikel)
 
-    ausgewaehlte_titel = random.sample(alle_artikel, anzahl)
     ergebnis = []
+    index = 0
 
-    for titel in ausgewaehlte_titel:
+    while len(ergebnis) < anzahl and index < len(alle_artikel):
+        titel = alle_artikel[index]
+        index += 1
+
         page = wiki.page(titel)
-        if page.exists():
-            eintrag = {
-                "Titel": page.title,
-                "Zusammenfassung": page.summary,
-                "url": page.fullurl
-            }
-        else:
-            eintrag = {
-                "Titel": titel,
-                "Zusammenfassung": "(Keine Zusammenfassung verfügbar)",
-                "url": "(Keine URL verfügbar)"
-            }
+
+        if not page.exists():
+            continue
+
+        artikeltext = page.text
+
+        if len(artikeltext) < MIN_LAENGE:
+            continue
+
+        eintrag = {
+            "titel": page.title,
+            "artikeltext": artikeltext,   # enthält jetzt den vollständigen Artikeltext
+            "url": page.fullurl
+        }
         ergebnis.append(eintrag)
+
+    if len(ergebnis) < anzahl:
+        print(f"Hinweis: Nur {len(ergebnis)} passende Artikel "
+              f"(≥ {MIN_LAENGE} Zeichen) gefunden, statt der gewünschten {anzahl}.")
 
     return ergebnis
 
@@ -137,10 +144,10 @@ def get_random_articles_from_category(
 # --- Beispielnutzung ---
 if __name__ == "__main__":
     kategorie_name = "Physik"
-    artikel_liste = get_random_articles_from_category(kategorie_name, anzahl=1, max_tiefe=1)
+    artikel_liste = hole_artikel(kategorie_name, anzahl=1, max_tiefe=1)
 
     print(f"Zufällige Artikel aus Kategorie '{kategorie_name}':")
     for eintrag in artikel_liste:
-        print(f"\nTitel: {eintrag['Titel']}")
-        print(f"Zusammenfassung: {eintrag['Zusammenfassung'][:150]}...")
+        print(f"\ntitel: {eintrag['titel']}")
+        print(f"artikeltext: {eintrag['artikeltext'][:150]}...")
         print(f"url: {eintrag['url']}")
