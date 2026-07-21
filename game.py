@@ -1,4 +1,8 @@
 import random
+import textwrap
+
+from ai import hole_geschichten
+from api_von_wikipedia import hole_artikel
 
 from ai import hole_geschichten
 from api_von_wikipedia import hole_artikel
@@ -62,7 +66,7 @@ def runde_spielen():
     except Exception:
         artikel_liste = []
 
-    print("artikel_liste:", artikel_liste)
+    # print("artikel_liste:", artikel_liste)
 
     if len(artikel_liste) == 0:
         print("Zu dieser Kategorie wurde kein Artikel gefunden.")
@@ -85,10 +89,10 @@ def runde_spielen():
 
     print()
     print("--- Geschichte 1 ---")
-    print(erste)
+    print(textwrap.fill(erste, width=70))
     print()
     print("--- Geschichte 2 ---")
-    print(zweite)
+    print(textwrap.fill(zweite, width=70))
     print()
 
     tipp = input("Welche Geschichte ist echt? (1/2): ")
