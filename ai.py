@@ -1,3 +1,5 @@
+import json
+
 import textwrap
 
 from dotenv import load_dotenv
@@ -7,14 +9,12 @@ from openai import OpenAI
 
 load_dotenv()
 
-client = OpenAI()
 
 def erstellte_geschichte(topics):
     client = OpenAI()
 
-def erstellte_geschichte(topics):
     prompt = f"""
-Du bist ein preisgekrönter Comedy-Autor.
+Du bist ein sakstischer preisgekrönter Comedy-Autor.
 
 Schreibe eine originelle und witzige Geschichte auf Deutsch.
 
@@ -37,28 +37,90 @@ Vorgaben:
 
     response = client.responses.create(
         model="gpt-5-nano",
+        reasoning={"effort": "minimal"},
         input=prompt
     )
 
     return response.output_text
 
 
-topics = [
-    "Kölner Dom",
-    "Quantenmechanik",
-    "Gummibärchen",
-    "Sokrates",
-    "Steuererklärung"
-]
+if __name__ == '__main__':
+    topics = [
+        "Kölner Dom",
+        "Quantenmechanik",
+        "Gummibärchen",
+        "Sokrates",
+        "Steuererklärung"
+    ]
+
+    geschichte = erstellte_geschichte(topics)
+
+    print("\nThemen:")
+    for topic in topics:
+        print(f"- {topic}")
+
+    print("\nGeschichte:\n")
+
+    for line in textwrap.wrap(geschichte, width=80):
+        print(line)
 
 
-geschichte = erstellte_geschichte(topics)
+def hole_geschichten(artikel):
+    client = OpenAI()
 
-print("\nThemen:")
-for topic in topics:
-    print(f"- {topic}")
+    prompt = f"""
+Basierend auf dem folgenden Wikipedia-Artikel, erstelle zwei kurze Geschichten.
 
-print("\nGeschichte:\n")
+Artikel-Titel: {artikel.get('titel', 'Unbekannt')}
+Artikel-Inhalt: {artikel.get('text', '')}
 
-for line in textwrap.wrap(geschichte, width=80):
-    print(line)
+Die erste Geschichte ("wahr") soll die tatsächlichen Fakten des Artikels enthalten, diese aber in eine skurrile, sarkastische und humorvolle Geschichte mit absurden Dialogen und einer überraschenden Pointe verpacken.
+
+Die zweite Geschichte ("falsch") soll komplett erfunden sein, aber so glaubwürdig klingen, dass sie auf den ersten Blick ebenfalls wahr sein könnte. Sie soll denselben Humorstil besitzen und ähnlich überzeugend wirken.
+
+Regeln:
+- Beide Geschichten dürfen maximal 50 Wörter lang sein.
+- Beide Geschichten sollen ungefähr gleich glaubwürdig wirken.
+- Kein Hinweis darauf, welche Geschichte wahr oder falsch ist.
+- Keine Formulierungen wie "laut Wikipedia", "tatsächlich" oder "erfunden".
+- Skurriler, sarkastischer und trockener Humor ist ausdrücklich erwünscht.
+- Übertreibungen, absurde Situationen und unerwartete Wendungen sind willkommen.
+- Jede Geschichte endet mit einer witzigen Pointe.
+- Schreibe flüssig und natürlich.
+
+Antworte ausschließlich als gültiges JSON-Objekt.
+Kein Markdown, kein Codeblock und keine zusätzliche Erklärung.
+
+{{
+    "wahr": "...",
+    "falsch": "..."
+}}
+"""
+
+    response = client.responses.create(
+        model="gpt-5-nano",
+        reasoning={"effort": "minimal"},
+        input=prompt
+    )
+
+    antwort_text = response.output_text.strip()
+
+    return json.loads(antwort_text)
+
+
+if __name__ == "__main__":
+    artikel = {
+        "titel": "Test",
+        "text": "Ein kurzer Beispielartikel."
+    }
+
+    geschichten = hole_geschichten(artikel)
+
+    print("Gesamtes Dictionary:")
+    print(geschichten)
+
+    for typ in ("wahr", "falsch"):
+        print(f"\n{typ.capitalize()}e Geschichte:\n")
+
+        for line in textwrap.wrap(geschichten[typ], width=80):
+            print(line)

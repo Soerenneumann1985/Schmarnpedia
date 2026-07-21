@@ -1,6 +1,6 @@
 import os
 from ai import erstellte_geschichte
-from api_von_wikipedia import get_random_titles
+from api_von_wikipedia import hole_artikel
 from game import runde_spielen
 
 # ANSI-Farbcodes (auf Windows 11 im Terminal aktivieren)
@@ -38,7 +38,7 @@ def modus_geschichte1():
 
     print(GELB + "Erstelle Geschichte..." + RESET)
 
-    topics = get_random_titles(5)
+    topics = hole_artikel(5)
 
     if len(topics) < 5:
         return "Zu wenige Wikipedia-Artikel gefunden."
