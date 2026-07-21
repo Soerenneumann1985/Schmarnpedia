@@ -1,8 +1,14 @@
-from openai import OpenAI
+
 import os
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
+api_key = os.getenv("OPENAI_API_KEY")
+
 client = OpenAI(
-    api_key=os.environ["OPENAI_API_KEY"]
+    api_key=os.environ["api_key"]
 )
 
 topics = {
@@ -33,7 +39,7 @@ Vorgaben:
 """
 
 response = client.responses.create(
-    model="gpt-5",
+    model="gpt-5-nano",
     input=prompt
 )
 
