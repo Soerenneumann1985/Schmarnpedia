@@ -73,7 +73,7 @@ des Artikels enthalten, diese aber in eine skurrile,
 sarkastische und humorvolle Geschichte mit absurden Dialogen
 und einer überraschenden Pointe verpacken.
 
-Die zweite Geschichte ("lüge") soll komplett erfunden sein,
+Die zweite Geschichte ("luege") soll komplett erfunden sein,
 aber so glaubwürdig klingen, dass sie auf den ersten Blick
 ebenfalls wahr sein könnte.
 
@@ -91,7 +91,7 @@ Antworte ausschließlich als gültiges JSON:
 
 {{
     "echt": "...",
-    "lüge": "..."
+    "luege": "..."
 }}
 """
 
@@ -116,7 +116,7 @@ Antworte ausschließlich als gültiges JSON:
             f"Ungültige JSON-Antwort erhalten:\n{antwort_text}"
         )
 
-    if "echt" not in geschichten or "lüge" not in geschichten:
+    if "echt" not in geschichten or "luege" not in geschichten:
         raise ValueError(
             "JSON enthält nicht die erwarteten Schlüssel."
         )
@@ -164,10 +164,10 @@ def main():
 
     bezeichnungen = {
         "echt": "Echte Geschichte",
-        "lüge": "Lügengeschichte"
+        "luege": "Lügengeschichte"
     }
 
-    for typ in ("echt", "lüge"):
+    for typ in ("echt", "luege"):
         print(f"\n{bezeichnungen[typ]}:\n")
 
         for line in textwrap.wrap(
