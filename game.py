@@ -20,23 +20,23 @@ KATEGORIEN = [
 # Die Anzeigefassung, das ist eine kürzere Fassung als der Volltext z.b. 100 Worte
 # Wir brauchen den Volltext, damit die Lügengeschichte genügend Material hat.
 def hole_artikel(kategorie):
-    return {
-        "titel": "Beispielartikel aus " + kategorie,
-        "anzeigefassung": "Echte-Geschichte-Anzeigefassung - Dieser Text im Frontend angezeigt.",
-        "volltext": "Längerer Artikeltext, aus dem die KI die Geschichten baut.",
-        "url": "https://de.wikipedia.org"
-    }
+    artikel = {}
+    artikel["titel"] = "Beispielartikel aus " + kategorie
+    artikel["anzeigefassung"] = "Echte-Geschichte-Anzeigefassung - Dieser Text im Frontend angezeigt."
+    artikel["volltext"] = "Längerer Artikeltext, aus dem die KI die Geschichten baut."
+    artikel["url"] = "https://de.wikipedia.org"
+    return artikel
 
 
 # TODO: kommt später von Patrick aus ai.py
-# Aus dem Volltext aus hole_artikelsoll die Lügengeschichte gebildet werden.
+# Aus dem Volltext aus hole_artikel soll die Lügengeschichte gebildet werden.
 # Angezeigt wird die Anzeigefassung, das ist eine kürzere Fassung.
 def hole_luegengeschichte(artikel):
-    return {
-        "titel": artikel["titel"],
-        "anzeigefassung": "Lügen-Geschichte-Anzeigefassung - Dieser Text im Frontend angezeigt.",
-        "url": artikel["url"]
-    }
+    luege = {}
+    luege["titel"] = artikel["titel"]
+    luege["anzeigefassung"] = "Lügen-Geschichte-Anzeigefassung - Dieser Text im Frontend angezeigt."
+    luege["url"] = artikel["url"]
+    return luege
 
 
 def kategorie_waehlen():
