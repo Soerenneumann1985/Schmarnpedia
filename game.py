@@ -19,16 +19,17 @@ KATEGORIEN = [
 def hole_artikel(kategorie):
     return {
         "titel": "Beispielartikel aus " + kategorie,
-        "zusammenfassung": "Hier steht später der echte Text.",
+        "zusammenfassung": "Kurzes Intro, wird bei der Auflösung angezeigt.",
+        "text": "Längerer Artikeltext, aus dem die KI die Geschichten baut.",
         "url": "https://de.wikipedia.org"
     }
 
 
 # TODO: kommt später von Patrick aus ai.py
-def hole_geschichten(artikel):
+def hole_luegengeschichte(artikel):
     return {
-        "wahr": "Die echte Geschichte über " + artikel["titel"] + ".",
-        "falsch": "Die erfundene Geschichte über " + artikel["titel"] + "."
+        "wahr": "Die echte Geschichte: " + artikel["text"],
+        "falsch": "Die erfundene Geschichte: " + artikel["text"]
     }
 
 
@@ -60,7 +61,7 @@ def runde_spielen():
         print("Zu dieser Kategorie wurde kein Artikel gefunden.")
         return False
 
-    geschichten = hole_geschichten(artikel)
+    geschichten = hole_luegengeschichte(artikel)
 
     # Der Zufall entscheidet, welche Geschichte zuerst angezeigt wird
     if random.randint(1, 2) == 1:
