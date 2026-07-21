@@ -4,9 +4,6 @@ import textwrap
 from ai import hole_geschichten
 from api_von_wikipedia import hole_artikel
 
-from ai import hole_geschichten
-from api_von_wikipedia import hole_artikel
-
 KATEGORIEN = [
     "Biologie",
     "Computer",
@@ -20,18 +17,6 @@ KATEGORIEN = [
     "Technik",
     "Verschwörungstheorie",
 ]
-
-
-# # TODO: kommt später von Patrick aus ai.py
-# # Die KI macht aus artikel["artikeltext"] zwei kurze Anzeigefassungen:
-# # eine echte und eine frei erfundene. Nur die beiden werden angezeigt.
-# # Beide müssen gleich schräg klingen, sonst ist das Raten zu einfach.
-# def hole_geschichten1(artikel):
-#     print(artikel)
-#     geschichten = {}
-#     geschichten["echt"] = "Echte-Geschichte-Anzeigefassung - Dieser Text wird angezeigt."
-#     geschichten["luege"] = "Lügen-Geschichte-Anzeigefassung - Dieser Text wird angezeigt."
-#     return geschichten
 
 
 def kategorie_waehlen():
