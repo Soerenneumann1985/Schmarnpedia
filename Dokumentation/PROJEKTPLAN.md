@@ -5,14 +5,12 @@
 
 ### Team
 
-| # | Name | Paket |
-|---|---|---|
-| 1 | `_______________` | `___` |
-| 2 | `_______________` | `___` |
-| 3 | `_______________` | `___` |
-| 4 | `_______________` | `___` |
-
-> Die vier Arbeitspakete (A–D) sind bewusst noch **nicht** verteilt. Beim Kickoff eintragen — hier oben und jeweils bei **Zuständig** in Abschnitt 2 und 5.
+| # | Name | Paket | Datei |
+|---|---|---|---|
+| 1 | Sören | **A** | `main.py` |
+| 2 | Patrick | **C** | `ai.py` |
+| 3 | Jan | **B** | `wiki.py` |
+| 4 | Dirk | **D** | `game.py` |
 
 ---
 
@@ -61,10 +59,10 @@ Das ist die wichtigste Entscheidung des Projekts: **jeder arbeitet in seiner eig
 
 | Paket | Datei | Verantwortung | Zuständig |
 |---|---|---|---|
-| **A** | `main.py` | Menü, Programmablauf, alle `input()`/`print()` | `_______________` |
-| **B** | `wiki.py` | Wikipedia-Zugriff (Suche + Kategorie-Zufall) | `_______________` |
-| **C** | `ai.py` | OpenAI-Anbindung, beide Prompts | `_______________` |
-| **D** | `game.py` | Spiel-Logik, Kategorienliste, Auswertung | `_______________` |
+| **A** | `main.py` | Menü, Programmablauf, alle `input()`/`print()` | **Sören** |
+| **B** | `wiki.py` | Wikipedia-Zugriff (Suche + Kategorie-Zufall) | **Jan** |
+| **C** | `ai.py` | OpenAI-Anbindung, beide Prompts | **Patrick** |
+| **D** | `game.py` | Spiel-Logik, Kategorienliste, Auswertung | **Dirk** |
 
 ### Datenformat — ein Artikel ist immer ein Dict
 
@@ -149,9 +147,9 @@ Keine Uhrzeiten — aber die **Reihenfolge ist verbindlich**, besonders die beid
 |---|---|---|
 | **1 — Kickoff** | Pakete verteilen, Schnittstellen durchgehen, Repo aufsetzen, Branches anlegen, OpenAI-Key klären | alle |
 | **2 — Mock-Runde** | Jeder committet sein Modul mit Dummy-Daten | alle |
-| **3 — Integration #0** | App läuft end-to-end mit Fake-Daten | Paket A |
+| **3 — Integration #0** | App läuft end-to-end mit Fake-Daten | Sören |
 | **4 — Implementierung** | Echte Logik, jeder in seiner Datei | alle |
-| **5 — Integration #1** | Echte Daten, erster kompletter Durchlauf | Paket A |
+| **5 — Integration #1** | Echte Daten, erster kompletter Durchlauf | Sören |
 | **6 — Feinschliff** | Prompt-Tuning, Fehlerbehandlung, Ausgabe hübsch machen | alle |
 | **7 — Integration #2** | Gemeinsames Testen, jeder spielt beide Varianten | alle |
 | **8 — Abschluss** | README aktualisieren, Demo-Durchlauf üben | alle |
@@ -163,11 +161,11 @@ Die Integrationspunkte (Phase 3, 5, 7) sind **feste Termine, keine Vorschläge**
 
 ## 5. Arbeitspakete im Detail
 
-Noch nicht verteilt. Beim Kickoff zuordnen — sinnvoll ist, **Paket A an die Person mit den meisten Git-Rechten** zu geben, weil dort auch das Zusammenführen liegt.
+Paket A liegt bei Sören, weil dort auch das Zusammenführen liegt und er laut README GitHub-Master ist.
 
 ### Paket A — `main.py` + Integration
 
-**Zuständig:** `_______________`
+**Zuständig: Sören**
 
 - Menüschleife mit `input()`, Eingabe robust gegen Unsinn (Buchstabe statt Zahl, leere Eingabe)
 - Variante 1 verdrahten: fünf Begriffe abfragen → `wiki.suche_artikel()` je Begriff → `ai.erzeuge_lustige_geschichte()` → ausgeben
@@ -178,7 +176,7 @@ Noch nicht verteilt. Beim Kickoff zuordnen — sinnvoll ist, **Paket A an die Pe
 
 ### Paket B — `wiki.py`
 
-**Zuständig:** `_______________`
+**Zuständig: Jan**
 
 - `suche_artikel(begriff)`: `wiki.search(begriff, limit=1)` liefert Treffer
   ⚠️ **Achtung:** Die Suche gibt nur *Stubs* zurück (Titel, kein Text). Für die Zusammenfassung ist danach noch ein `wiki.page(titel)` nötig. Das sind **zwei API-Calls pro Begriff**, also zehn für Variante 1 — bitte früh testen, ob das schnell genug ist.
@@ -189,7 +187,7 @@ Noch nicht verteilt. Beim Kickoff zuordnen — sinnvoll ist, **Paket A an die Pe
 
 ### Paket C — `ai.py`
 
-**Zuständig:** `_______________`
+**Zuständig: Patrick**
 
 - OpenAI-Client aufsetzen, Key aus `os.environ["OPENAI_API_KEY"]`
 - `erzeuge_lustige_geschichte(artikel)`: Prompt mit allen fünf Zusammenfassungen, max. 300 Wörter, Pointe am Schluss
@@ -206,7 +204,7 @@ Noch nicht verteilt. Beim Kickoff zuordnen — sinnvoll ist, **Paket A an die Pe
 
 ### Paket D — `game.py`
 
-**Zuständig:** `_______________`
+**Zuständig: Dirk**
 
 - **Zehn Kategorien festlegen und einzeln prüfen**, dass sie auf der deutschen Wikipedia existieren und genug Artikel enthalten. Vorschlag zum Draufloslegen: Physik, Musik, Geschichte, Tiere, Sport, Essen und Trinken, Film, Astronomie, Erfindung, Mythologie
 - `kategorie_waehlen()`: nummerierte Liste anzeigen, Eingabe validieren
@@ -216,7 +214,73 @@ Noch nicht verteilt. Beim Kickoff zuordnen — sinnvoll ist, **Paket A an die Pe
 
 ---
 
-## 6. Git-Workflow
+## 6. Zusammenarbeit — wie Übergabe und Abstimmung laufen
+
+### Der Kickoff ist die wichtigste halbe Stunde
+
+Setzt euch zu viert zusammen und geht **Abschnitt 2 gemeinsam durch**, Zeile für Zeile. Ziel ist nicht, dass alle den Plan gelesen haben — sondern dass jeder **laut sagt**, was seine Funktion bekommt und was sie zurückgibt.
+
+Konkret: Jan sagt „`suche_artikel` kriegt einen String und gibt ein Dict mit `titel`, `zusammenfassung`, `url` — oder `None`." Sören bestätigt: „Ich rufe das fünfmal auf und gebe die Liste an Patrick weiter." Wenn dabei jemand stutzt, habt ihr gerade einen Bug gefunden, der euch sonst am Nachmittag drei Stunden gekostet hätte.
+
+**Danach werden die Schnittstellen eingefroren.** Wer sie später ändern will, sagt es vorher in der Gruppe — nicht einfach committen.
+
+### Übergabe passiert über Code, nicht über Gespräche
+
+Das ist der Kernpunkt. Ihr übergebt euch **keine Arbeitsergebnisse** — ihr committet gegen einen vereinbarten Vertrag. Deshalb Mock First: Nach der Mock-Runde existieren alle vier Funktionen bereits und liefern etwas Sinnvolles. Ab da arbeitet jeder allein weiter, und niemand muss auf jemanden warten.
+
+Der Unterschied in der Praxis:
+
+| Ohne Mocks | Mit Mocks |
+|---|---|
+| Sören wartet auf Jan, bevor er das Menü testen kann | Sören testet sofort gegen Dummy-Artikel |
+| Patrick weiß nicht, wie Artikel aussehen | Patrick sieht das echte Dict-Format ab der ersten Minute |
+| Erste Integration ganz am Ende, alles bricht | Integration läuft von Anfang an durch |
+
+### Kurze Sync-Runden statt Dauergespräch
+
+An jedem Integrationspunkt (Phase 3, 5, 7) **drei Fragen, reihum, je zwei Sätze**:
+
+1. Was läuft bei mir?
+2. Wo hänge ich?
+3. Brauche ich von jemandem etwas?
+
+Nicht länger. Wer ein echtes Problem hat, klärt das danach zu zweit — nicht vor der ganzen Gruppe.
+
+### Zu zweit ans schwierige Stück
+
+Zwei Teile sind erfahrungsgemäß knifflig:
+
+- **Der Fake-or-Fact-Prompt** (Patrick) — die echte und die erfundene Geschichte gleich skurril klingen zu lassen ist Ausprobieren, kein Runterschreiben.
+- **Die Zuordnung im Spiel** (Dirk) — welche angezeigte Nummer war die echte? Da schleicht sich schnell ein Vertauscher ein.
+
+Wenn einer der beiden festhängt: **setzt euch zu zweit an einen Rechner.** Zwei Leute an einem harten Problem sind schneller als zwei Leute an zwei halben Problemen.
+
+### Wer blockiert ist, blockiert nicht lange
+
+Feste Regel: **Wenn du nicht weiterkommst, sag es beim nächsten Sync — spätestens.** Nicht stillschweigend weiterprobieren. Bei einem Tag Laufzeit ist eine verlorene Stunde ein Achtel des Projekts.
+
+Wenn du auf etwas von jemand anderem wartest: **nimm den Mock.** Du hast einen. Genau dafür ist er da.
+
+### Umgang mit Änderungswünschen an fremdem Code
+
+Passiert garantiert — Sören braucht in `wiki.py` plötzlich noch die Artikellänge. Richtig ist:
+
+1. Sag es dem Owner (hier: Jan).
+2. Jan ändert es und pusht.
+3. Sören zieht sich den Stand.
+
+**Falsch** ist, es schnell selbst reinzuschreiben. Das erzeugt genau die Merge-Konflikte, die der Modulschnitt verhindern soll.
+
+### Was am Ende schiefgeht, wenn ihr es nicht macht
+
+- **Kein Kickoff** → jeder baut ein anderes Datenformat, Integration scheitert
+- **Keine Mocks** → alle warten aufeinander, erste Integration erst kurz vor Schluss
+- **Kein fester Owner pro Datei** → Merge-Konflikte fressen den Nachmittag
+- **Keine Syncs** → jemand hängt stundenlang fest, ohne dass es jemand merkt
+
+---
+
+## 7. Git-Workflow
 
 Bei vier Leuten reicht das hier:
 
@@ -230,7 +294,7 @@ git commit -m "Kategoriesuche implementiert"
 git push -u origin feature/wiki
 ```
 
-An den Integrationspunkten merged **Paket A** alle Branches nach `master`. Danach holt sich jeder den neuen Stand:
+An den Integrationspunkten merged **Sören (Paket A)** alle Branches nach `master`. Danach holt sich jeder den neuen Stand:
 
 ```bash
 git checkout master && git pull
@@ -238,12 +302,12 @@ git checkout feature/wiki && git merge master
 ```
 
 **Zwei Regeln:**
-1. Niemand außer Paket A bearbeitet `main.py`. Wenn du dort etwas brauchst — sag Bescheid, ändere es nicht selbst.
+1. Niemand außer Sören bearbeitet `main.py`. Wenn du dort etwas brauchst — sag Bescheid, ändere es nicht selbst.
 2. Kein `git push --force` auf `master`. Nie.
 
 ---
 
-## 7. Risiken und was zu tun ist
+## 8. Risiken und was zu tun ist
 
 | Risiko | Auswirkung | Gegenmaßnahme |
 |---|---|---|
@@ -266,7 +330,7 @@ Beides fällt weg, wenn ihr nach dem Modulschnitt oben neu aufteilt. Nicht repar
 
 ---
 
-## 8. Wenn die Zeit knapp wird — Streichliste
+## 9. Wenn die Zeit knapp wird — Streichliste
 
 In dieser Reihenfolge streichen, **von unten nach oben**:
 
@@ -284,7 +348,7 @@ In dieser Reihenfolge streichen, **von unten nach oben**:
 
 ---
 
-## 9. Definition of Done
+## 10. Definition of Done
 
 Das Projekt ist erfolgreich, wenn:
 
