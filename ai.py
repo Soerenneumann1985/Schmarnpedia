@@ -1,7 +1,9 @@
 import json
+
 import textwrap
 
 from dotenv import load_dotenv
+
 from openai import OpenAI
 
 
@@ -66,7 +68,7 @@ Artikel-Titel:
 {artikel.get('titel', 'Unbekannt')}
 
 Artikel-Inhalt:
-{artikel.get('text', '')}
+{artikel.get(artikeltext)}
 
 Die erste Geschichte ("echt") soll die tatsächlichen Fakten
 des Artikels enthalten, diese aber in eine skurrile,
@@ -167,14 +169,7 @@ def main():
         "luege": "Lügengeschichte"
     }
 
-    for typ in ("echt", "luege"):
-        print(f"\n{bezeichnungen[typ]}:\n")
 
-        for line in textwrap.wrap(
-            geschichten[typ],
-            width=80
-        ):
-            print(line)
 
 
 if __name__ == "__main__":
