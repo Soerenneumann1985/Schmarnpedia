@@ -1,6 +1,7 @@
 import os
-#from ai import erstelle_geschichte
-#from api_von_wikipedia import random_wiki_articels_title
+from ai import erstellte_geschichte
+from api_von_wikipedia import get_random_titles
+from game import runde_spielen
 
 # ANSI-Farbcodes (auf Windows 11 im Terminal aktivieren)
 os.system("")
@@ -18,8 +19,8 @@ def show_menu():
     zeilen = [
         FETT + GELB + "MENUE".center(breite) + RESET,
         "",
-        "1 - Eine Geschichte erstellen",
-        "2 - Starte das Ratespiel",
+        "1 - Eine lustige Geschichte generieren",
+        "2 - Fake or Real Ratespiel",
         "3 - Beenden",
     ]
 
@@ -37,14 +38,18 @@ def modus_geschichte1():
 
     print(GELB + "Erstelle Geschichte..." + RESET)
 
-    topics = random_wiki_articels_title(5)
+    topics = get_random_titles(5)
 
     if len(topics) < 5:
         return "Zu wenige Wikipedia-Artikel gefunden."
 
-    geschichte = erstelle_geschichte(topics)
+    geschichte = erstellte_geschichte(topics)
 
     return geschichte
+
+def modus_ratespiel():
+    print(GELB + "Modus Ratespiel" + RESET)
+    return runde_spielen()
 
 
 def main():
@@ -54,7 +59,7 @@ def main():
         if eingabe == "1":
             print(modus_geschichte1())
         elif eingabe == "2":
-            print(GELB + "Modus Ratespiel" + RESET)
+            modus_ratespiel()
         elif eingabe == "3":
             print(CYAN + "Auf Wiedersehen!" + RESET)
             break
