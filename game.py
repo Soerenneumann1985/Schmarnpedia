@@ -1,5 +1,7 @@
 import random
 
+from api_von_wikipedia import hole_artikel
+
 KATEGORIEN = [
     "Biologie",
     "Computer",
@@ -15,22 +17,12 @@ KATEGORIEN = [
 ]
 
 
-# TODO: kommt später von Jan aus wiki.py
-# Jan liefert nur den Rohartikel: Titel, Volltext und URL.
-# Der Volltext ist das Material, aus dem die KI die beiden Geschichten baut.
-def hole_artikel(kategorie):
-    artikel = {}
-    artikel["titel"] = "Beispielartikel aus " + kategorie
-    artikel["volltext"] = "Längerer Artikeltext, aus dem die KI die Geschichten baut."
-    artikel["url"] = "https://de.wikipedia.org"
-    return artikel
-
-
 # TODO: kommt später von Patrick aus ai.py
-# Die KI macht aus dem Volltext zwei kurze Anzeigefassungen:
+# Die KI macht aus artikel["artikeltext"] zwei kurze Anzeigefassungen:
 # eine echte und eine frei erfundene. Nur die beiden werden angezeigt.
 # Beide müssen gleich schräg klingen, sonst ist das Raten zu einfach.
 def hole_geschichten(artikel):
+    print(artikel)
     geschichten = {}
     geschichten["echt"] = "Echte-Geschichte-Anzeigefassung - Dieser Text wird angezeigt."
     geschichten["luege"] = "Lügen-Geschichte-Anzeigefassung - Dieser Text wird angezeigt."
@@ -58,12 +50,25 @@ def kategorie_waehlen():
 
 
 def runde_spielen():
+
     kategorie = kategorie_waehlen()
 
-    artikel = hole_artikel(kategorie)
-    if artikel == None:
+    print()
+    print("Suche einen Artikel aus", kategorie, "...")
+
+    try:
+        artikel_liste = hole_artikel(kategorie, anzahl=1)
+    except Exception:
+        artikel_liste = []
+
+    print("artikel_liste:", artikel_liste)
+
+    if len(artikel_liste) == 0:
         print("Zu dieser Kategorie wurde kein Artikel gefunden.")
         return None
+
+    # Wir haben nur einen Artikel angefragt, also nehmen wir den ersten
+    artikel = artikel_liste[0]
 
     geschichten = hole_geschichten(artikel)
 
