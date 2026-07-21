@@ -30,7 +30,7 @@ Vorgaben:
 - Alle Themen sind wichtig für die Handlung
 - Ein klarer Anfang, Mittelteil und Schluss
 - Abschluss mit einer witzigen Pointe
-- Maximal 300 Wörter
+- Maximal 100 Wörter
 """
 
     response = client.responses.create(
@@ -58,5 +58,5 @@ for topic in topics:
 
 print("\nGeschichte:\n")
 
-for line in textwrap.wrap(geschichte, width=100):
+for line in textwrap.wrap(geschichte, width=80):
     print(line)
