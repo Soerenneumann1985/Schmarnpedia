@@ -91,7 +91,7 @@ def get_all_articles_in_category(kategorie: str, max_tiefe: int = 1) -> list[str
 
 def hole_artikel(
     kategorie: str,
-    anzahl: int = 5,
+    anzahl: int = 1,
     max_tiefe: int = 1
 ) -> list[dict[str, str]]:
     """
@@ -143,7 +143,7 @@ def hole_artikel(
 
 # --- Beispielnutzung ---
 if __name__ == "__main__":
-    kategorie_name = "Physik"
+    kategorie_name = "Biologie"
     artikel_liste = hole_artikel(kategorie_name, anzahl=1, max_tiefe=1)
 
     print(f"Zufällige Artikel aus Kategorie '{kategorie_name}':")
