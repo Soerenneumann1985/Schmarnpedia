@@ -4,6 +4,9 @@ import textwrap
 from ai import hole_geschichten
 from api_von_wikipedia import hole_artikel
 
+from ai import hole_geschichten
+from api_von_wikipedia import hole_artikel
+
 KATEGORIEN = [
     "Biologie",
     "Computer",

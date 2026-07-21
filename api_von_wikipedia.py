@@ -141,13 +141,53 @@ def hole_artikel(
     return ergebnis
 
 
+def get_random_categories(anzahl: int = 5) -> list[str]:
+    """
+    Gibt eine Liste zufälliger Wikipedia-Kategorienamen zurück.
+
+    :param anzahl: Anzahl der gewünschten Kategorien
+    :return: Liste mit Kategorienamen als Strings
+    """
+    if anzahl < 1:
+        raise ValueError("Anzahl muss mindestens 1 sein.")
+    if anzahl > 500:
+        raise ValueError("Die MediaWiki API erlaubt maximal 500 Titel pro Anfrage.")
+
+    url = f"https://{LANGUAGE}.wikipedia.org/w/api.php"
+    params = {
+        "action": "query",
+        "list": "random",
+        "rnnamespace": 14,     # Namespace 14 = Kategorien
+        "rnlimit": anzahl,
+        "format": "json"
+    }
+    headers = {"User-Agent": USER_AGENT}
+
+    response = requests.get(url, params=params, headers=headers)
+    response.raise_for_status()
+    data = response.json()
+
+    kategorie_namen = [
+        seite["title"].replace("Kategorie:", "", 1)
+        for seite in data["query"]["random"]
+    ]
+    return kategorie_namen
+
+
 # --- Beispielnutzung ---
 if __name__ == "__main__":
-    kategorie_name = "Biologie"
-    artikel_liste = hole_artikel(kategorie_name, anzahl=1, max_tiefe=1)
+    zufalls_kategorien = get_random_categories(5)
+    print("Zufällige Kategorien:")
+    for k in zufalls_kategorien:
+        print(f"- {k}")
 
-    print(f"Zufällige Artikel aus Kategorie '{kategorie_name}':")
-    for eintrag in artikel_liste:
-        print(f"\ntitel: {eintrag['titel']}")
-        print(f"artikeltext: {eintrag['artikeltext'][:150]}...")
-        print(f"url: {eintrag['url']}")
+
+# if __name__ == "__main__":
+#     kategorie_name = "Biologie"
+#     artikel_liste = hole_artikel(kategorie_name, anzahl=1, max_tiefe=1)
+#
+#     print(f"Zufällige Artikel aus Kategorie '{kategorie_name}':")
+#     for eintrag in artikel_liste:
+#         print(f"\ntitel: {eintrag['titel']}")
+#         print(f"artikeltext: {eintrag['artikeltext'][:150]}...")
+#         print(f"url: {eintrag['url']}")
