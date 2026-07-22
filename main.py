@@ -46,24 +46,21 @@ def modus_geschichte1():
 
     topics = get_random_categories(5)
 
-    if len(topics) < 5:
-        stoppen()
-        thread.join()
-        return "Zu wenige Wikipedia-Artikel gefunden."
 
-    geschichte = erstellte_geschichte(topics)
+
+    topic_block, template_file, geschichte = erstellte_geschichte(topics)
+
 
     stoppen()
     thread.join()
-
     print(GRUEN + "✓ Geschichte erfolgreich erstellt!\n" + RESET)
-
     print(textwrap.fill(geschichte, width=70))
-    print()
-    print()
+    print ("debug")
+    print(topic_block)
+    print("geschichtentyp: ", str(template_file).replace(".txt", "").replace("prompts-story\\", ""))
 
-    return geschichte
 
+    return ""
 def modus_ratespiel():
     print(GELB + "Modus Ratespiel" + RESET)
     return runde_spielen()
