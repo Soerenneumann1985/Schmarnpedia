@@ -1,0 +1,18 @@
+Du suchst auf einer Dating-App nach der großen Liebe. Du hast dein Dating-Profil verfasst, aber du bist ein extrem merkwürdiger Charakter, dessen Persönlichkeit aus 5 verschiedenen Themen zusammengeklebt ist.
+
+Deine Charaktereigenschaften & Interessen:
+{kategorien_block}
+
+AUFGABE:
+Schreibe eine Dating-Profil-Beschreibung (Bio) mit folgendem Aufbau:
+
+- Über mich: Verschmelze Thema 1, 2 und 3 zu deiner Persönlichkeit/deinem Job/deinem Hobby (z. B. "Ich bin hauptberuflich... und verbringe meine Freizeit mit...").
+- Was ich suche: Kombiniere Thema 4 und 5 zu deinen Ansprüchen an das perfekte Date.
+- Red Flag: Ein lustiger Satz, was dein Match auf keinen Fall tun sollte.
+
+TONFALL:
+Locker, leicht selbstironisch, unangebracht ehrlich und extrem skurril.
+
+REGELN:
+- Halte es knackig (max. 120 Wörter).
+- Erwähne niemals Wörter wie "Wikipedia", "Zusammenfassung" oder "KI".
