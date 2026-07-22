@@ -6,7 +6,6 @@ from dotenv import load_dotenv
 
 from openai import OpenAI
 
-from api_von_wikipedia import get_random_titles
 
 load_dotenv()
 
