@@ -1,5 +1,4 @@
-import threading
-import time
+from ladebalken import starten, stoppen
 import os
 import textwrap
 from ai import erstellte_geschichte
@@ -15,26 +14,7 @@ GRUEN = "\033[92m"
 FETT = "\033[1m"
 RESET = "\033[0m"
 
-ladebalken_aktiv = False
 
-def ladebalken():
-    breite = 30
-    fuellung = 0
-
-    while ladebalken_aktiv:
-        balken = "█" * fuellung + " " * (breite - fuellung)
-
-        print(f"\r{GELB}Geschichte wird erstellt... [{balken}]{RESET}",
-              end="", flush=True)
-
-        fuellung += 1
-
-        if fuellung > breite:
-            fuellung = 0
-
-        time.sleep(0.08)
-
-    print("\r" + " " * 80 + "\r", end="")
 
 def show_menu():
     breite = 40
@@ -61,22 +41,19 @@ def welcome():
 
 
 def modus_geschichte1():
-    global ladebalken_aktiv
 
-    ladebalken_aktiv = True
-    thread = threading.Thread(target=ladebalken)
-    thread.start()
+    thread = starten("Geschichte wird erstellt...")
 
     topics = get_random_categories(5)
 
     if len(topics) < 5:
-        ladebalken_aktiv = False
+        stoppen()
         thread.join()
         return "Zu wenige Wikipedia-Artikel gefunden."
 
     geschichte = erstellte_geschichte(topics)
 
-    ladebalken_aktiv = False
+    stoppen()
     thread.join()
 
     print(GRUEN + "✓ Geschichte erfolgreich erstellt!\n" + RESET)
