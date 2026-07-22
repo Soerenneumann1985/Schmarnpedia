@@ -6,6 +6,7 @@ from dotenv import load_dotenv
 
 from openai import OpenAI
 
+from api_von_wikipedia import get_random_titles
 
 load_dotenv()
 
@@ -29,11 +30,7 @@ Schreibe eine originelle und witzige Geschichte auf Deutsch.
 
 Die Geschichte muss diese fünf Wikipedia-Themen kreativ miteinander verbinden:
 
-- {topics[0]}
-- {topics[1]}
-- {topics[2]}
-- {topics[3]}
-- {topics[4]}
+- {topics}
 
 Vorgaben:
 - Humorvoll und überraschend
