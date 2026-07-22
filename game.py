@@ -1,6 +1,7 @@
 import random
 import textwrap
 
+from ladebalken import starten, stoppen
 from ai import hole_geschichten
 from api_von_wikipedia import hole_artikel
 
@@ -31,7 +32,7 @@ def kategorie_waehlen():
 
     print()
     while True:
-        eingabe = input("Deine Wahl: ")
+        eingabe = input("Deine Wahl (Zahl): ")
         if eingabe.isdigit():
             zahl = int(eingabe)
             if zahl >= 1 and zahl <= len(KATEGORIEN):
@@ -44,23 +45,25 @@ def runde_spielen():
     kategorie = kategorie_waehlen()
 
     print()
-    print("Suche einen Artikel aus", kategorie, "...")
-
+    thread = starten("Suche einen Artikel aus " + kategorie + "...")
     try:
         artikel_liste = hole_artikel(kategorie, anzahl=1)
     except Exception:
         artikel_liste = []
 
-    # print("artikel_liste:", artikel_liste)
+    stoppen()
+    thread.join()
+
 
     if len(artikel_liste) == 0:
         print("Zu dieser Kategorie wurde kein Artikel gefunden.")
         return None
 
-    # Wir haben nur einen Artikel angefragt, also nehmen wir den ersten
     artikel = artikel_liste[0]
-
+    thread = starten("Erstelle Geschichte: " + artikel["titel"] + "...")
     geschichten = hole_geschichten(artikel)
+    stoppen()
+    thread.join()
 
     # Der Zufall entscheidet, welche Geschichte zuerst angezeigt wird
     if random.randint(1, 2) == 1:
