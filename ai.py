@@ -1,7 +1,5 @@
 import json
 
-import textwrap
-
 from dotenv import load_dotenv
 
 from openai import OpenAI
