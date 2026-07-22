@@ -1,13 +1,11 @@
 import json
-
 import random
-
 from pathlib import Path
 
 from dotenv import load_dotenv
-
 from openai import OpenAI
 
+from api_von_wikipedia import get_random_titles
 
 load_dotenv()
 
@@ -17,9 +15,9 @@ def lade_zufalls_prompt(ordner_pfad: str = "prompts-story") -> str:
     dateien = list(Path(ordner_pfad).glob("*.txt"))
     if not dateien:
         raise FileNotFoundError(f"Keine Textdateien in {ordner_pfad} gefunden!")
-
-    with open(random.choice(dateien), "r", encoding="utf-8") as f:
-        return f.read()
+    template_file=random.choice(dateien)
+    with open (template_file, "r", encoding="utf-8") as f:
+        return template_file, f.read()
 
 def generiere_topic_block(topics: list[str]) -> str:
     gueltige_topics = [t.strip() for t in topics if t and str(t).strip()]
@@ -32,7 +30,9 @@ def erstellte_geschichte(topics):
     """
     Erstellt eine humorvolle Geschichte aus fünf Themen.
     """
-    prompt_text=lade_zufalls_prompt()
+    template_file, prompt_text =lade_zufalls_prompt()
+
+    print(template_file)
 
     topic_block=generiere_topic_block(topics)
 
@@ -44,7 +44,7 @@ def erstellte_geschichte(topics):
         input=prompt
     )
 
-    return response.output_text.strip()
+    return topic_block, template_file, response.output_text.strip()
 
 
 def hole_geschichten(artikel):
@@ -146,21 +146,9 @@ def main():
     Hauptprogramm.
     """
 
-    topics = get_random_titles()
+    topics = get_random_titles(5)
 
     geschichte = erstellte_geschichte(topics)
-
-    print("\nThemen:")
-    for topic in topics:
-        print(f"- {topic}")
-
-    print("\nGeschichte:\n")
-
-    for line in textwrap.wrap(
-        geschichte,
-        width=80
-    ):
-        print(line)
 
 
     artikel = {
