@@ -1,68 +1,78 @@
+<div align="center">
+
 # 📚 Schmarnpedia
 
-Ein kleines Python-Projekt, das aus zufälligen Wikipedia-Artikeln eine lustige KI-generierte Geschichte zaubert – plus ein Ratespiel, bei dem ihr Fakt und Fake auseinanderhalten müsst!
+**Wikipedia trifft auf künstliche Intelligenz – und dabei kommt garantiert Quatsch raus.**
 
-Entstanden im Team **"Python of the Carribean"** bei unserem ersten Hackathon 🏴‍☠️
+Ein Terminal-Spiel, das aus echten Wikipedia-Artikeln lustige (und manchmal frei erfundene) Geschichten macht.
+
+Entstanden im Team **Python of the Carribean** 🏴‍☠️ bei unserem ersten Hackathon.
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-API-412991?logo=openai&logoColor=white)
+![Wikipedia](https://img.shields.io/badge/Wikipedia-API-000000?logo=wikipedia&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Hackathon--fertig-brightgreen)
+
+</div>
+
+---
 
 ## 💡 Die Idee
 
-Schmarnpedia holt sich zufällige Artikel von Wikipedia (inkl. Unterkategorien) und lässt eine KI daraus Inhalte generieren. Aktuell gibt es zwei Modi:
+Schmarnpedia zieht sich zufällige Artikel aus der deutschen Wikipedia (inklusive Unterkategorien) und lässt eine KI daraus etwas Neues entstehen – wahlweise eine schräge Kurzgeschichte oder ein Ratespiel, bei dem ihr Fakt von Fake unterscheiden müsst.
 
-- **Geschichten-Modus**: 5 zufällige Wikipedia-Artikel werden zu einer originellen, witzigen Kurzgeschichte verwoben, die alle Themen kreativ miteinander verbindet.
-- **Fake or Real-Ratespiel**: Aus einem Wikipedia-Artikel entstehen zwei kurze Fassungen – eine echte und eine erfundene. Ihr müsst erraten, welche stimmt!
+## ✨ Modi
 
-## 🚀 Wie starte ich das Projekt?
+Beim Start erscheint ein Menü mit drei Optionen:
 
-1. Repository klonen
-   ```bash
-   git clone https://github.com/Soerenneumann1985/Schmarnpedia.git
-   cd Schmarnpedia
-   ```
+**1 · Lustige Geschichte**
+Fünf zufällige Wikipedia-Kategorien werden gezogen und der KI übergeben. Diese verwebt daraus eine sarkastische Kurzgeschichte, die alle fünf Themen kreativ miteinander verbindet – inklusive Pointe am Schluss.
 
-2. Abhängigkeiten installieren
-   ```bash
-   pip install wikipedia-api openai python-dotenv requests
-   ```
+**2 · Fake or Real Ratespiel**
+Ihr wählt eine von elf Kategorien (z. B. Physik, Sport, Verschwörungstheorie, …). Aus einem zufälligen Artikel daraus generiert die KI zwei kurze Geschichten im selben Ton – eine echte und eine frei erfundene. Ihr ratet, welche stimmt, und bekommt anschließend den echten Artikel verlinkt.
 
-3. OpenAI API-Key hinterlegen
+## 🚀 Schnellstart
 
-   Eine `.env`-Datei im Projektordner anlegen mit:
-   ```
-   OPENAI_API_KEY=dein-api-key
-   ```
+```bash
+# 1. Repository klonen
+git clone https://github.com/Soerenneumann1985/Schmarnpedia.git
+cd Schmarnpedia
 
-4. Programm starten
-   ```bash
-   python main.py
-   ```
+# 2. Abhängigkeiten installieren
+pip install wikipedia-api openai python-dotenv requests
 
-   Es erscheint ein Menü, über das ihr zwischen Geschichten-Modus, Ratespiel und Beenden wählen könnt.
+# 3. OpenAI API-Key hinterlegen
+echo "OPENAI_API_KEY=dein-api-key" > .env
 
-## 🛠️ Verwendete Technologien
+# 4. Los geht's
+python main.py
+```
 
-- **Python**
-- **Wikipedia API** (`wikipedia-api` + eigene Kategorie-Abfrage über `requests`) – für zufällige Artikel inkl. Unterkategorien
-- **OpenAI API** (`openai`, Modell `gpt-5-nano`) – für die generierte Geschichte
-- **python-dotenv** – zum Laden des API-Keys aus der `.env`-Datei
+## 🛠️ Tech-Stack
+
+| Bereich | Technologie |
+|---|---|
+| Sprache | Python 3 |
+| Datenquelle | Wikipedia-API (`wikipedia-api` + eigene Kategorie-Abfrage über `requests`) |
+| KI-Anbindung | OpenAI API (`gpt-5-nano`) |
+| Konfiguration | `python-dotenv` |
+| Oberfläche | Terminal (CLI, mit farbiger Ausgabe & Ladeanimation) |
 
 ## 📁 Projektstruktur
 
-- `main.py` – Menü und Programmstart
-- `ai.py` – Generiert die Kurzgeschichte per OpenAI
-- `api_von_wikipedia.py` – Holt zufällige Artikel aus Wikipedia-Kategorien
-- `game.py` – Logik für das Fake or Real-Ratespiel
+## 👥 Team – Python of the Carribean
 
-## 👥 Team
-
-- Sören *(GitHub Master)*
-- Patrick
-- Jan
-- Dirk
-
-## 🚧 Projektstatus
-
-Das Grundgerüst mit Menü, Geschichten-Modus und Ratespiel-Struktur steht. Die Anbindung des Ratespiel-Modus an echte Wikipedia-Artikel und KI-generierte Fake/Real-Texte ist noch in Arbeit (aktuell mit Platzhalterdaten). Als Nächstes geplant: echte Artikel- und KI-Anbindung für das Ratespiel fertigstellen.
+| Name | Bereich |
+|---|---|
+| **Sören** | `main.py` · GitHub Master & Integration |
+| **Jan** | Wikipedia-Anbindung |
+| **Patrick** | KI / OpenAI-Anbindung |
+| **Dirk** | Spiel-Logik |
 
 ## 📄 Lizenz
 
 Noch nicht festgelegt.
+
+---
+
+<p align="center">Made with 🐍 und viel Kaffee beim Hackathon 2026</p>
