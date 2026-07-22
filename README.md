@@ -6,7 +6,7 @@
 
 Ein Terminal-Spiel, das aus echten Wikipedia-Artikeln lustige (und manchmal frei erfundene) Geschichten macht.
 
-Entstanden im Team **Python of the Carribean** 🏴‍☠️ bei unserem ersten Hackathon.
+Entstanden im Team **Python of the Caribbean** 🏴‍☠️ bei unserem ersten Hackathon.
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/OpenAI-API-412991?logo=openai&logoColor=white)
@@ -30,6 +30,9 @@ Fünf zufällige Wikipedia-Kategorien werden gezogen und der KI übergeben. Dies
 
 **2 · Fake or Real Ratespiel**
 Ihr wählt eine von elf Kategorien (z. B. Physik, Sport, Verschwörungstheorie, …). Aus einem zufälligen Artikel daraus generiert die KI zwei kurze Geschichten im selben Ton – eine echte und eine frei erfundene. Ihr ratet, welche stimmt, und bekommt anschließend den echten Artikel verlinkt.
+
+**3 · Beenden**
+Beendet das Spiel.
 
 ## 🚀 Schnellstart
 
@@ -60,7 +63,7 @@ python main.py
 
 ## 📁 Projektstruktur
 
-## 👥 Team – Python of the Carribean
+## 👥 Team – Python of the Caribbean
 
 | Name | Bereich |
 |---|---|
@@ -71,7 +74,11 @@ python main.py
 
 ## 📄 Lizenz
 
-Noch nicht festgelegt.
+Der Code in diesem Projekt ist frei nutzbar (MIT-Lizenz, siehe LICENSE-Datei).
+
+Die Themen für die Geschichten stammen von Wikipedia.
+Wikipedia-Inhalte stehen unter der CC BY-SA 4.0 Lizenz:
+https://creativecommons.org/licenses/by-sa/4.0/
 
 ---
 
