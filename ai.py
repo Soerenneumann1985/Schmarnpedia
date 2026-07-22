@@ -1,5 +1,9 @@
 import json
 
+import random
+
+from pathlib import Path
+
 from dotenv import load_dotenv
 
 from openai import OpenAI
@@ -9,35 +13,30 @@ load_dotenv()
 
 client = OpenAI()
 
+def lade_zufalls_prompt(ordner_pfad: str = "prompts-story") -> str:
+    dateien = list(Path(ordner_pfad).glob("*.txt"))
+    if not dateien:
+        raise FileNotFoundError(f"Keine Textdateien in {ordner_pfad} gefunden!")
+
+    with open(random.choice(dateien), "r", encoding="utf-8") as f:
+        return f.read()
+
+def generiere_topic_block(topics: list[str]) -> str:
+    gueltige_topics = [t.strip() for t in topics if t and str(t).strip()]
+    return "\n".join(f"- Thema {i+1}: {t}" for i, t in enumerate(gueltige_topics))
+
+def erstelle_finalen_prompt(prompt_text: str, topic_block: str) -> str:
+    return prompt_text.replace("{kategorien_block}", topic_block)
 
 def erstellte_geschichte(topics):
     """
     Erstellt eine humorvolle Geschichte aus fünf Themen.
     """
+    prompt_text=lade_zufalls_prompt()
 
-    if len(topics) != 5:
-        raise ValueError(
-            "Es müssen genau fünf Themen übergeben werden."
-        )
+    topic_block=generiere_topic_block(topics)
 
-    prompt = f"""
-Du bist ein sarkastischer, preisgekrönter Comedy-Autor.
-
-Schreibe eine originelle und witzige Geschichte auf Deutsch.
-
-Die Geschichte muss diese fünf Wikipedia-Themen kreativ miteinander verbinden:
-
-- {topics}
-
-Vorgaben:
-- Humorvoll und überraschend
-- Sarkastischer und trockener Humor
-- Natürliche Dialoge
-- Alle Themen sind wichtig für die Handlung
-- Ein klarer Anfang, Mittelteil und Schluss
-- Abschluss mit einer witzigen Pointe
-- Maximal 100 Wörter
-"""
+    prompt = erstelle_finalen_prompt(prompt_text, topic_block)
 
     response = client.responses.create(
         model="gpt-5-nano",
