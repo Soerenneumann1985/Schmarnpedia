@@ -16,3 +16,4 @@ Esoterisch, geheimnisvoll, übertrieben dramatisch.
 REGELN:
 - Gib dem Leser konkrete (und völlig irrsinnige) Verhaltensregeln für den Tag.
 - Erwähne niemals Wörter wie "Wikipedia", "Artikel" oder "Datenbank".
+

@@ -15,7 +15,6 @@ FETT = "\033[1m"
 RESET = "\033[0m"
 
 
-
 def show_menu():
     breite = 40
 
@@ -26,14 +25,14 @@ def show_menu():
         FETT + GELB + "═" * breite + RESET,
         "",
         CYAN + "1" + RESET + " - Eine lustige Geschichte generieren",
-        CYAN + "2" + RESET + " - Fake or Real Ratespiel",
+        CYAN + "2" + RESET + " - Fake or Real Bildungskompetenz",
         CYAN + "3" + RESET + " - Beenden",
     ]
 
     for zeile in zeilen:
         print(zeile)
 
-    return input(GRUEN + "Bitte wählen Sie eine Option aus: " + RESET)
+    return input(GRUEN + "\nBitte wählen Sie eine Option aus: " + RESET)
 
 
 def welcome():
@@ -47,17 +46,18 @@ def modus_geschichte1():
     topics = get_random_categories(5)
 
 
-
     topic_block, template_file, geschichte = erstellte_geschichte(topics)
 
 
     stoppen()
     thread.join()
     print(GRUEN + "✓ Geschichte erfolgreich erstellt!\n" + RESET)
-    print(textwrap.fill(geschichte, width=70))
-    print ("debug")
+    print("\nWir erstellen eine lustige Geschichte zu dem Thema: ", str(template_file).replace(".txt", "").replace("prompts-story\\", "").capitalize())
+    print("\nVerwendete zufällige Begriffe: ")
     print(topic_block)
-    print("geschichtentyp: ", str(template_file).replace(".txt", "").replace("prompts-story\\", ""))
+    print("\nGeschichte:")
+    print(textwrap.fill(geschichte, width=70))
+
 
 
     return ""
