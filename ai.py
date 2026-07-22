@@ -32,8 +32,6 @@ def erstellte_geschichte(topics):
     """
     template_file, prompt_text =lade_zufalls_prompt()
 
-    print(template_file)
-
     topic_block=generiere_topic_block(topics)
 
     prompt = erstelle_finalen_prompt(prompt_text, topic_block)
