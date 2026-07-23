@@ -1,3 +1,12 @@
+"""
+Schmarnpedia - das Spiel.
+
+Der Spieler wählt eine Kategorie, dazu wird ein zufälliger Wikipedia-Artikel
+geholt. Aus dem Artikel entstehen zwei Geschichten: eine echte und eine
+erfundene. Der Spieler muss erraten, welche die echte ist.
+Nach drei Fehlern ist das Spiel vorbei.
+"""
+
 import random
 import textwrap
 
@@ -21,6 +30,13 @@ KATEGORIEN = [
 
 
 def kategorie_waehlen():
+    """
+    Zeigt die Kategorien nummeriert an und fragt nach einer Zahl.
+
+    Es wird so lange gefragt, bis eine gültige Zahl eingegeben wurde.
+
+    :return: Name der gewählten Kategorie
+    """
     print()
     print("Wähle eine Kategorie:")
     print()
@@ -41,7 +57,13 @@ def kategorie_waehlen():
 
 
 def runde_spielen():
+    """
+    Spielt eine komplette Runde: Kategorie wählen, Artikel holen,
+    zwei Geschichten anzeigen und den Tipp des Spielers auswerten.
 
+    :return: True bei richtigem Tipp, False bei falschem Tipp,
+             None wenn kein Artikel gefunden wurde (Runde zählt nicht)
+    """
     kategorie = kategorie_waehlen()
 
     print()
@@ -53,7 +75,6 @@ def runde_spielen():
 
     stoppen()
     thread.join()
-
 
     if len(artikel_liste) == 0:
         print("Zu dieser Kategorie wurde kein Artikel gefunden.")
@@ -102,6 +123,13 @@ def runde_spielen():
 
 
 def nochmal_spielen():
+    """
+    Fragt, ob noch eine Runde gespielt werden soll.
+
+    Es wird so lange gefragt, bis "j" oder "n" eingegeben wurde.
+
+    :return: True bei "j", False bei "n"
+    """
     while True:
         print()
         eingabe = input("Noch eine Runde? (j/n): ")
@@ -113,12 +141,19 @@ def nochmal_spielen():
 
 
 def bewertung_ausgeben(richtig_gesamt, falsch_gesamt):
+    """
+    Gibt einen Schlusskommentar passend zum Ergebnis aus.
+
+    :param richtig_gesamt: Anzahl der richtigen Tipps
+    :param falsch_gesamt: Anzahl der falschen Tipps
+    """
     if richtig_gesamt + falsch_gesamt == 0:
         print("Keine Runde gespielt, also auch keine Bewertung.")
     elif falsch_gesamt == 3:
         print("Dreimal daneben, damit ist das Spiel für dich vorbei!")
         print("Geh erstmal zurück in die Schule")
-        print("und komm wieder, wenn du es mit den Brains aufnehmen kannst ;-)")
+        print("und komm wieder, wenn du es mit den Brains "
+              "aufnehmen kannst ;-)")
     elif falsch_gesamt == 0:
         print("Du bist The Brain, der Master des Wissens!")
         print("Dir macht man nichts vor.")
@@ -134,6 +169,12 @@ def bewertung_ausgeben(richtig_gesamt, falsch_gesamt):
 
 
 def spiel_starten():
+    """
+    Hauptschleife des Spiels.
+
+    Spielt Runde für Runde, zählt richtige und falsche Tipps mit und
+    gibt am Ende den Endstand samt Bewertung aus.
+    """
     richtig_gesamt = 0
     falsch_gesamt = 0
 
@@ -141,20 +182,21 @@ def spiel_starten():
         ergebnis = runde_spielen()
 
         # None heißt: es gab keinen Artikel, die Runde zählt nicht
-        if ergebnis == True:
+        if ergebnis is True:
             richtig_gesamt = richtig_gesamt + 1
-        elif ergebnis == False:
+        elif ergebnis is False:
             falsch_gesamt = falsch_gesamt + 1
 
         # Looser! Nach drei Fehlern ist Schluss.
         if falsch_gesamt == 3:
             break
 
-        if nochmal_spielen() == False:
+        if nochmal_spielen() is False:
             break
 
         print()
-        print("Punktestand: ", richtig_gesamt, "richtig,", falsch_gesamt, "falsch")
+        print("Punktestand: ", richtig_gesamt, "richtig,",
+              falsch_gesamt, "falsch")
         print()
 
     print()
@@ -166,5 +208,5 @@ def spiel_starten():
     bewertung_ausgeben(richtig_gesamt, falsch_gesamt)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     spiel_starten()
